@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITEC | Innovation Technology Engineering & Computing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+       
+        :root { --primary: #00ff9d; }
+       
+        .tail-container { font-family: 'Inter', system_ui, sans-serif; }
+        .logo-font { font-family: 'Space Grotesk', sans-serif; }
+       
+        .hero-bg { background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%); }
+       
+        .nav-link { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-link:hover { color: #00ff9d; transform: translateY(-2px); }
+       
+        .card { transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        .card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px -12px rgb(0 255 157 / 0.2); }
+       
+        .achievement { background: rgba(0, 255, 157, 0.05); border: 1px solid rgba(0, 255, 157, 0.2); }
+       
+        .form-input { transition: all 0.3s; }
+        .form-input:focus { border-color: #00ff9d; box-shadow: 0 0 0 3px rgba(0, 255, 157, 0.2); }
+       
+        .success-modal { animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes popIn { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        
+        /* TAB SYSTEM */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center text-3xl font-bold logo-font shadow-[0_0_25px_-5px] shadow-emerald-500">I</div>
+                <span class="logo-font text-3xl font-semibold tracking-tighter text-white">ITEC</span>
+            </div>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a onclick="showPage('home')" class="nav-link text-white/80 hover:text-emerald-400 cursor-pointer">Home</a>
+                <a onclick="showPage('about')" class="nav-link text-white/80 hover:text-emerald-400 cursor-pointer">About</a>
+                <a onclick="showPage('services')" class="nav-link text-white/80 hover:text-emerald-400 cursor-pointer">Services</a>
+                <a onclick="showPage('achievements')" class="nav-link text-white/80 hover:text-emerald-400 cursor-pointer">Achievements</a>
+                <a onclick="showPage('events')" class="nav-link text-white/80 hover:text-emerald-400 cursor-pointer">Events</a>
+                <a onclick="showPage('contact')" class="nav-link text-white/80 hover:text-emerald-400 cursor-pointer">Contact</a>
+            </div>
+            <a onclick="showPage('contact')" 
+               class="hidden md:flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-black font-semibold px-6 py-3 rounded-2xl text-sm transition-all cursor-pointer">
+                <i class="fas fa-paper-plane"></i> Get in touch
+            </a>
+            <!-- Mobile Button -->
+            <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="md:hidden text-2xl text-white">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-t border-white/10 px-6 py-8">
+            <div class="flex flex-col gap-6 text-lg">
+                <a onclick="toggleMobileMenu();showPage('home')" class="nav-link cursor-pointer">Home</a>
+                <a onclick="toggleMobileMenu();showPage('about')" class="nav-link cursor-pointer">About</a>
+                <a onclick="toggleMobileMenu();showPage('services')" class="nav-link cursor-pointer">Services</a>
+                <a onclick="toggleMobileMenu();showPage('achievements')" class="nav-link cursor-pointer">Achievements</a>
+                <a onclick="toggleMobileMenu();showPage('events')" class="nav-link cursor-pointer">Events</a>
+                <a onclick="toggleMobileMenu();showPage('contact')" class="nav-link cursor-pointer">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====================== HOME PAGE ====================== -->
+    <section id="home" class="page-section active hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/5 text-emerald-400 text-xs font-medium tracking-widest px-5 py-2 rounded-3xl border border-emerald-500/30">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    TANZANIA'S INNOVATION STARTUP
+                </div>
+                <h1 class="text-6xl md:text-7xl font-bold logo-font leading-none tracking-tighter">
+                    INNOVATION.<br>
+                    <span class="text-emerald-400">TECHNOLOGY.</span><br>
+                    ENGINEERING.<br>
+                    COMPUTING.
+                </h1>
+                <p class="text-xl text-white/70 max-w-lg">
+                    Building tomorrow's solutions today. 
+                    ITEC creates cutting-edge technology that solves real problems for society.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a onclick="showPage('contact')" class="flex-1 md:flex-none bg-emerald-500 hover:bg-emerald-600 text-black font-semibold px-10 py-5 rounded-3xl flex items-center justify-center gap-3 text-lg transition-all cursor-pointer">
+                        <i class="fas fa-rocket"></i> Start a Project
+                    </a>
+                    <a onclick="showPage('achievements')" class="flex-1 md:flex-none border border-white/30 hover:border-emerald-400 font-medium px-10 py-5 rounded-3xl flex items-center justify-center gap-3 transition-all cursor-pointer">
+                        <i class="fas fa-trophy"></i> Our Wins
+                    </a>
+                </div>
+                <div class="flex items-center gap-8 text-sm">
+                    <div><div class="text-emerald-400 text-3xl font-semibold">15+</div><div class="text-white/60">Projects Delivered</div></div>
+                    <div><div class="text-emerald-400 text-3xl font-semibold">4</div><div class="text-white/60">National Awards</div></div>
+                    <div><div class="text-emerald-400 text-3xl font-semibold">100%</div><div class="text-white/60">Innovation Focus</div></div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="bg-gradient-to-br from-emerald-500/10 to-transparent p-8 rounded-3xl border border-emerald-500/20">
+                    <div class="aspect-square bg-zinc-900 rounded-3xl flex items-center justify-center relative overflow-hidden">
+                        <div class="text-[180px] font-black logo-font text-emerald-500/10">ITEC</div>
+                        <div class="absolute top-12 left-12 bg-zinc-800/80 backdrop-blur p-4 rounded-2xl shadow-2xl">
+                            <i class="fas fa-microchip text-4xl text-emerald-400"></i>
+                        </div>
+                        <div class="absolute bottom-20 right-16 bg-zinc-800/80 backdrop-blur p-4 rounded-2xl shadow-2xl rotate-12">
+                            <i class="fas fa-brain text-4xl text-emerald-400"></i>
+                        </div>
+                        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-center">
+                            <div class="text-emerald-400 text-sm tracking-widest">ARUSHA • DAR ES SALAAM</div>
+                            <div class="text-2xl font-semibold text-white">Genesis Venance</div>
+                            <div class="text-white/60 text-sm">CEO &amp; Founder</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== ABOUT PAGE ====================== -->
+    <section id="about" class="page-section py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-28">
+                        <div class="uppercase text-emerald-400 text-sm tracking-[3px] font-medium mb-3">WHO WE ARE</div>
+                        <h2 class="text-5xl font-semibold logo-font tracking-tight">ITEC is more than a tech company.<br>We are <span class="text-emerald-400">society's innovators</span>.</h2>
+                        <div class="mt-10 bg-zinc-800 p-6 rounded-3xl border border-white/10">
+                            <div class="flex items-center gap-4">
+                                <!-- YOUR REAL PHOTO (save the image you sent as "genesis.jpg" in the same folder) -->
+                                <img src="genesis.jpg" alt="Genesis Venance" 
+                                     class="w-20 h-20 rounded-2xl object-cover ring-4 ring-emerald-500/30">
+                                <div>
+                                    <div class="font-semibold text-xl">Genesis Venance</div>
+                                    <div class="text-emerald-400 text-sm">Founder &amp; CEO</div>
+                                    <div class="text-white/60 text-xs mt-1">+255 788 508 808</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-10 text-lg text-white/70">
+                    <p>Founded in Arusha, Tanzania, ITEC stands for <strong>Innovation • Technology • Engineering • Computing</strong>. 
+                    We develop breakthrough solutions that solve pressing challenges in education, healthcare, agriculture, and climate resilience.</p>
+                    <p>As CEO Genesis Venance, I have led the company from a small student project to a recognized innovation powerhouse. 
+                    Our team combines deep technical expertise with a strong passion for social impact. Every project we undertake is designed to create sustainable change for Tanzanian communities.</p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="achievement p-8 rounded-3xl">
+                            <i class="fas fa-lightbulb text-5xl text-emerald-400 mb-6"></i>
+                            <h3 class="text-2xl font-semibold mb-2">Our Mission</h3>
+                            <p class="text-sm">To harness technology for social good and create sustainable impact across East Africa.</p>
+                        </div>
+                        <div class="achievement p-8 rounded-3xl">
+                            <i class="fas fa-globe text-5xl text-emerald-400 mb-6"></i>
+                            <h3 class="text-2xl font-semibold mb-2">Our Vision</h3>
+                            <p class="text-sm">A digitally empowered Africa where every community benefits from cutting-edge innovation.</p>
+                        </div>
+                    </div>
+                    <p>As CEO, I have proudly represented ITEC at national innovation platforms. Our work has been recognized at:</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-white/5 text-xs rounded-3xl">Project Inspire Arusha</span>
+                        <span class="px-5 py-2 bg-white/5 text-xs rounded-3xl">Arusha STEM Fair</span>
+                        <span class="px-5 py-2 bg-white/5 text-xs rounded-3xl">Nelson Mandela Week of Innovation</span>
+                        <span class="px-5 py-2 bg-white/5 text-xs rounded-3xl">JA-SEP Social Equity Program</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== SERVICES PAGE ====================== -->
+    <section id="services" class="page-section py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-emerald-400 text-sm font-medium tracking-widest">WHAT WE BUILD</span>
+                <h2 class="text-5xl font-semibold logo-font mt-3">Our Core Expertise</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="card bg-zinc-900 p-8 rounded-3xl border border-white/10">
+                    <div class="h-14 w-14 bg-emerald-500/10 text-emerald-400 flex items-center justify-center rounded-2xl text-3xl mb-6"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="text-2xl font-semibold mb-3">Innovation Consulting</h3>
+                    <p class="text-white/60">We help organizations identify problems and design breakthrough solutions using design thinking and rapid prototyping.</p>
+                </div>
+                <div class="card bg-zinc-900 p-8 rounded-3xl border border-white/10">
+                    <div class="h-14 w-14 bg-emerald-500/10 text-emerald-400 flex items-center justify-center rounded-2xl text-3xl mb-6"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 class="text-2xl font-semibold mb-3">Mobile &amp; Web Apps</h3>
+                    <p class="text-white/60">Custom applications using React, Flutter, Node.js and modern cloud infrastructure for seamless user experiences.</p>
+                </div>
+                <div class="card bg-zinc-900 p-8 rounded-3xl border border-white/10">
+                    <div class="h-14 w-14 bg-emerald-500/10 text-emerald-400 flex items-center justify-center rounded-2xl text-3xl mb-6"><i class="fas fa-cogs"></i></div>
+                    <h3 class="text-2xl font-semibold mb-3">Engineering Solutions</h3>
+                    <p class="text-white/60">IoT systems, automation, renewable energy tech and hardware-software integration for real-world impact.</p>
+                </div>
+                <div class="card bg-zinc-900 p-8 rounded-3xl border border-white/10">
+                    <div class="h-14 w-14 bg-emerald-500/10 text-emerald-400 flex items-center justify-center rounded-2xl text-3xl mb-6"><i class="fas fa-brain"></i></div>
+                    <h3 class="text-2xl font-semibold mb-3">AI &amp; Data Science</h3>
+                    <p class="text-white/60">Machine learning models, predictive analytics and intelligent systems that drive decision-making and efficiency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== ACHIEVEMENTS PAGE ====================== -->
+    <section id="achievements" class="page-section py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-5/12">
+                    <span class="px-6 py-2 bg-emerald-500 text-black font-bold text-sm rounded-3xl inline-block">PROUDLY RECOGNIZED</span>
+                    <h2 class="text-5xl font-semibold logo-font tracking-tight mt-6 leading-none">Multiple national innovation awards in Arusha</h2>
+                    <p class="mt-8 text-white/60 max-w-md">Our CEO Genesis Venance has led ITEC to victory in the most prestigious innovation platforms in Tanzania.</p>
+                </div>
+                <div class="md:w-7/12 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="achievement p-8 rounded-3xl flex gap-6">
+                        <div class="text-6xl font-black text-emerald-400/30">01</div>
+                        <div>
+                            <div class="font-semibold text-xl">Project Inspire Arusha</div>
+                            <div class="text-emerald-400 text-sm mt-1">1st Place • 2024</div>
+                            <p class="text-sm mt-4 text-white/70">AI-powered agricultural monitoring system that won top prize.</p>
+                        </div>
+                    </div>
+                    <div class="achievement p-8 rounded-3xl flex gap-6">
+                        <div class="text-6xl font-black text-emerald-400/30">02</div>
+                        <div>
+                            <div class="font-semibold text-xl">Arusha STEM Fair</div>
+                            <div class="text-emerald-400 text-sm mt-1">Champion • 2023</div>
+                            <p class="text-sm mt-4 text-white/70">Smart solar-powered irrigation prototype.</p>
+                        </div>
+                    </div>
+                    <div class="achievement p-8 rounded-3xl flex gap-6">
+                        <div class="text-6xl font-black text-emerald-400/30">03</div>
+                        <div>
+                            <div class="font-semibold text-xl">Nelson Mandela Week of Innovation</div>
+                            <div class="text-emerald-400 text-sm mt-1">Winner • 2024</div>
+                            <p class="text-sm mt-4 text-white/70">Community health tracking platform.</p>
+                        </div>
+                    </div>
+                    <div class="achievement p-8 rounded-3xl flex gap-6">
+                        <div class="text-6xl font-black text-emerald-400/30">04</div>
+                        <div>
+                            <div class="font-semibold text-xl">JA-SEP Social Equity Program</div>
+                            <div class="text-emerald-400 text-sm mt-1">National Finalist • 2025</div>
+                            <p class="text-sm mt-4 text-white/70">EdTech platform empowering rural youth.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== EVENTS PAGE ====================== -->
+    <section id="events" class="page-section py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-emerald-400 text-sm font-medium tracking-widest">JOIN THE MOVEMENT</span>
+                <h2 class="text-5xl font-semibold logo-font mt-3">Upcoming &amp; Past Events</h2>
+                <p class="mt-4 text-white/70 max-w-md mx-auto">Stay updated with ITEC's innovation events, workshops, and competitions across Tanzania.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card bg-zinc-900 p-8 rounded-3xl border border-white/10">
+                    <div class="h-14 w-14 bg-emerald-500/10 text-emerald-400 flex items-center justify-center rounded-2xl text-3xl mb-6"><i class="fas fa-calendar-alt"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Project Inspire Arusha 2025</h3>
+                    <div class="text-emerald-400 text-sm mb-4">Upcoming • March 2025 • Arusha</div>
+                    <p class="text-white/70">National innovation competition for students and startups. Register now to showcase your idea!</p>
+                </div>
+                <div class="card bg-zinc-900 p-8 rounded-3xl border border-white/10">
+                    <div class="h-14 w-14 bg-emerald-500/10 text-emerald-400 flex items-center justify-center rounded-2xl text-3xl mb-6"><i class="fas fa-calendar-alt"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Nelson Mandela Week of Innovation</h3>
+                    <div class="text-emerald-400 text-sm mb-4">Past • July 2024 • Arusha</div>
+                    <p class="text-white/70">We won 1st place with our community health tracking platform.</p>
+                </div>
+                <div class="card bg-zinc-900 p-8 rounded-3xl border border-white/10">
+                    <div class="h-14 w-14 bg-emerald-500/10 text-emerald-400 flex items-center justify-center rounded-2xl text-3xl mb-6"><i class="fas fa-calendar-alt"></i></div>
+                    <h3 class="text-2xl font-semibold mb-2">Arusha STEM Fair 2025</h3>
+                    <div class="text-emerald-400 text-sm mb-4">Upcoming • June 2025 • Arusha</div>
+                    <p class="text-white/70">Hands-on workshops, prototype exhibitions &amp; networking for young innovators.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== CONTACT PAGE ====================== -->
+    <section id="contact" class="page-section py-24 bg-black relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-zinc-900 rounded-3xl p-12 md:p-16 border border-emerald-500/20">
+                <div class="grid md:grid-cols-5 gap-12">
+                    <div class="md:col-span-2">
+                        <h2 class="text-4xl font-semibold logo-font">Let's build the future together</h2>
+                        <p class="mt-6 text-white/70">Whether you're a government agency, NGO, or fellow entrepreneur, we're ready to turn your vision into reality.</p>
+                        <div class="mt-12 space-y-8">
+                            <div class="flex gap-4"><i class="fas fa-phone text-emerald-400 text-2xl"></i><div><div class="text-sm text-white/50">Call or WhatsApp</div><a href="https://wa.me/255788508808" class="font-medium text-xl">+255 788 508 808</a></div></div>
+                            <div class="flex gap-4"><i class="fas fa-envelope text-emerald-400 text-2xl"></i><div><div class="text-sm text-white/50">Email us</div><a href="mailto:genesisfukuru@icloud.com" class="font-medium text-xl">genesisfukuru@icloud.com</a></div></div>
+                            <div class="flex gap-4"><i class="fas fa-map-marker-alt text-emerald-400 text-2xl"></i><div><div class="text-sm text-white/50">Based in</div><div class="font-medium text-xl">Arusha &amp; Dar es Salaam, Tanzania</div></div></div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-3">
+                        <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-8">
+                            <input type="text" name="name" id="name" required placeholder="Your Name" class="form-input w-full bg-zinc-800 border border-white/20 focus:border-emerald-400 rounded-2xl px-6 py-5 text-white placeholder:text-white/40">
+                            <input type="text" name="company" id="company" placeholder="Business / Organization" class="form-input w-full bg-zinc-800 border border-white/20 focus:border-emerald-400 rounded-2xl px-6 py-5 text-white placeholder:text-white/40">
+                            <div class="grid grid-cols-2 gap-6">
+                                <input type="email" name="email" id="email" required placeholder="Email" class="form-input w-full bg-zinc-800 border border-white/20 focus:border-emerald-400 rounded-2xl px-6 py-5 text-white placeholder:text-white/40">
+                                <input type="tel" name="phone" id="phone" placeholder="Phone" class="form-input w-full bg-zinc-800 border border-white/20 focus:border-emerald-400 rounded-2xl px-6 py-5 text-white placeholder:text-white/40">
+                            </div>
+                            <textarea name="message" id="message" rows="5" required placeholder="Tell us about your project" class="form-input w-full bg-zinc-800 border border-white/20 focus:border-emerald-400 rounded-3xl px-6 py-5 text-white placeholder:text-white/40 resize-none"></textarea>
+                            <input type="text" name="_gotcha" style="display:none;">
+                            <button type="submit" id="submitBtn" class="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-6 rounded-3xl text-lg transition-all flex items-center justify-center gap-3">
+                                SEND MESSAGE <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 border-t border-white/10 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-2xl flex items-center justify-center text-2xl font-bold logo-font">I</div>
+                    <span class="logo-font text-3xl font-semibold">ITEC</span>
+                </div>
+                <p class="text-white/50 text-sm max-w-xs">Innovation Technology Engineering &amp; Computing<br>Powered by passion. Driven by impact.</p>
+            </div>
+            <div class="text-sm">
+                <div class="uppercase text-white/40 mb-4 text-xs">Quick Links</div>
+                <div class="grid grid-cols-2 gap-x-12 gap-y-3">
+                    <a onclick="showPage('about')" class="hover:text-emerald-400 cursor-pointer">About Us</a>
+                    <a onclick="showPage('services')" class="hover:text-emerald-400 cursor-pointer">Services</a>
+                    <a onclick="showPage('achievements')" class="hover:text-emerald-400 cursor-pointer">Achievements</a>
+                    <a onclick="showPage('events')" class="hover:text-emerald-400 cursor-pointer">Events</a>
+                    <a onclick="showPage('contact')" class="hover:text-emerald-400 cursor-pointer">Contact</a>
+                </div>
+            </div>
+            <div>
+                <div class="uppercase text-white/40 mb-4 text-xs">CEO</div>
+                <div class="text-xl font-medium">Genesis Venance</div>
+                <div class="text-emerald-400">Founder &amp; Chief Executive Officer</div>
+                <div class="mt-10 flex gap-6 text-3xl">
+                    <a href="https://tz.linkedin.com/in/genesis-fukuru-157a1b324" target="_blank" class="hover:text-emerald-400"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://wa.me/255788508808" target="_blank" class="hover:text-emerald-400"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-white/30 text-xs mt-20">
+            ITEC © 2026 • Innovation Technology Engineering &amp; Computing
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[9999]">
+        <div class="success-modal bg-zinc-900 max-w-md w-full mx-6 rounded-3xl p-12 text-center">
+            <div class="w-20 h-20 mx-auto bg-emerald-500/10 rounded-full flex items-center justify-center text-5xl mb-8">🎉</div>
+            <h3 class="text-3xl font-semibold">Message Received!</h3>
+            <p class="mt-4 text-white/70">Thank you, <span id="submittedName" class="font-medium"></span>.<br>Our team will reply on WhatsApp or email within 24 hours.</p>
+            <button onclick="closeModal()" class="mt-10 bg-white text-black px-10 py-4 rounded-3xl font-medium">Back to ITEC</button>
+        </div>
+    </div>
+
+    <script>
+        // TAB SYSTEM
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            menu.classList.toggle('hidden');
+            btn.innerHTML = menu.classList.contains('hidden') ? '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>';
+        }
+
+        // REAL BACKEND
+        async function handleSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'SENDING...';
+            btn.disabled = true;
+
+            const formData = new FormData(e.target);
+            const endpoint = "https://formspree.io/f/xreyybdr";
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: "POST",
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (response.ok) {
+                    document.getElementById('submittedName').textContent = document.getElementById('name').value || "Partner";
+                    document.getElementById('successModal').classList.remove('hidden');
+                    document.getElementById('successModal').classList.add('flex');
+                    e.target.reset();
+                } else {
+                    alert("Something went wrong. Please WhatsApp us directly: 0788508808");
+                }
+            } catch (err) {
+                alert("Connection issue. Please WhatsApp us: 0788508808");
+            }
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Start on Home page
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === "Escape") closeModal();
+        });
+    </script>
+</body>
+</html>
